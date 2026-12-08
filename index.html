@@ -216,7 +216,7 @@
             <!-- Métricas Rápidas -->
             <div class="grid grid-cols-3 gap-4 max-w-xl mx-auto mt-14 pt-8 border-t border-white/10">
                 <div>
-                    <p id="stat-projects" class="text-2xl sm:text-3xl font-bold text-white">3+</p>
+                    <p id="stat-projects" class="text-2xl sm:text-3xl font-bold text-white">4+</p>
                     <p class="text-xs text-zinc-400 mt-1">Webs Publicadas</p>
                 </div>
                 <div>
@@ -272,6 +272,9 @@
             </button>
             <button onclick="filterProjects('Streetwear')" data-filter="Streetwear" class="filter-btn px-4 py-2 rounded-xl text-xs font-medium bg-white/5 text-zinc-300 hover:bg-white/10 transition-all shrink-0 cursor-pointer">
                 Moda & Drops
+            </button>
+            <button onclick="filterProjects('Landing Page')" data-filter="Landing Page" class="filter-btn px-4 py-2 rounded-xl text-xs font-medium bg-white/5 text-zinc-300 hover:bg-white/10 transition-all shrink-0 cursor-pointer">
+                Corporativo & Oficina
             </button>
         </div>
 
@@ -643,6 +646,16 @@
                 description: 'Sitio web comercial ágil y estructurado para compras rápidas, organización clara de stock y cierre de ventas directo con el cliente.',
                 accent: 'from-sky-500/20 to-blue-600/5',
                 isCustom: false
+            },
+            {
+                id: 'oficina-royal-prestige',
+                name: 'OFICINA ROYAL PRESTIGE',
+                url: 'https://itsluduena.github.io/OFICINA-ROYAL-PRESTIGE/',
+                category: 'Landing Page',
+                tag: 'Identidad Corporativa & Gestión',
+                description: 'Sitio web con presencia institucional y estética elegante para presentar servicios, información de oficina y contacto directo.',
+                accent: 'from-gold-500/20 to-amber-700/5',
+                isCustom: false
             }
         ];
 
@@ -694,8 +707,22 @@
             }
         ];
 
+        // Fusiona proyectos por defecto con personalizados guardados en localStorage
+        function loadProjects() {
+            const saved = JSON.parse(localStorage.getItem('lux_projects') || 'null');
+            if (!Array.isArray(saved) || saved.length === 0) {
+                return [...DEFAULT_PROJECTS];
+            }
+            const savedIds = new Set(saved.map(p => p.id));
+            const savedUrls = new Set(saved.map(p => p.url.replace(/\/$/, '').toLowerCase()));
+            const missingDefaults = DEFAULT_PROJECTS.filter(
+                def => !savedIds.has(def.id) && !savedUrls.has(def.url.replace(/\/$/, '').toLowerCase())
+            );
+            return [...saved, ...missingDefaults];
+        }
+
         // Estado de la aplicación
-        let projects = JSON.parse(localStorage.getItem('lux_projects')) || [...DEFAULT_PROJECTS];
+        let projects = loadProjects();
         let forumPosts = JSON.parse(localStorage.getItem('lux_forum')) || [...DEFAULT_FORUM_POSTS];
         let currentProjectFilter = 'Todos';
         let currentForumFilter = 'Todos';
