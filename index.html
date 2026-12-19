@@ -216,7 +216,7 @@
             <!-- Métricas Rápidas -->
             <div class="grid grid-cols-3 gap-4 max-w-xl mx-auto mt-14 pt-8 border-t border-white/10">
                 <div>
-                    <p id="stat-projects" class="text-2xl sm:text-3xl font-bold text-white">4+</p>
+                    <p id="stat-projects" class="text-2xl sm:text-3xl font-bold text-white">5+</p>
                     <p class="text-xs text-zinc-400 mt-1">Webs Publicadas</p>
                 </div>
                 <div>
@@ -656,6 +656,16 @@
                 description: 'Sitio web con presencia institucional y estética elegante para presentar servicios, información de oficina y contacto directo.',
                 accent: 'from-gold-500/20 to-amber-700/5',
                 isCustom: false
+            },
+            {
+                id: 'teinvito',
+                name: 'TEINVITO',
+                url: 'https://itsluduena.github.io/TEINVITO/',
+                category: 'Landing Page',
+                tag: 'Invitación Digital Interactiva',
+                description: 'Página web diseñada para invitaciones y eventos digitales, con presentación visual cuidada, acceso rápido desde celular y experiencia directa para invitados.',
+                accent: 'from-rose-500/20 to-gold-600/5',
+                isCustom: false
             }
         ];
 
@@ -945,183 +955,4 @@
 
         function filterForum(topic) {
             currentForumFilter = topic;
-            document.querySelectorAll('.forum-filter-btn').forEach(btn => {
-                if (btn.dataset.forumFilter === topic) {
-                    btn.className = 'forum-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white/15 text-white cursor-pointer';
-                } else {
-                    btn.className = 'forum-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-zinc-400 hover:text-white cursor-pointer';
-                }
-            });
-            renderForum();
-        }
-
-        function toggleNewPostForm() {
-            const container = document.getElementById('new-post-container');
-            container.classList.toggle('hidden');
-            if (!container.classList.contains('hidden')) {
-                document.getElementById('post-author').focus();
-            }
-        }
-
-        function handleNewPost(e) {
-            e.preventDefault();
-            const author = document.getElementById('post-author').value.trim();
-            const topic = document.getElementById('post-topic').value;
-            const title = document.getElementById('post-title').value.trim();
-            const content = document.getElementById('post-content').value.trim();
-
-            const newPost = {
-                id: 'post-' + Date.now(),
-                author,
-                topic,
-                title,
-                content,
-                date: 'Recién publicado',
-                replies: []
-            };
-
-            forumPosts.unshift(newPost);
-            localStorage.setItem('lux_forum', JSON.stringify(forumPosts));
-            
-            document.getElementById('forum-form').reset();
-            toggleNewPostForm();
-            renderForum();
-            showToast('Consulta publicada', 'Tu mensaje ya es visible en el foro de LUXURY SERVICES.');
-        }
-
-        function handleReplySubmit(e, postId) {
-            e.preventDefault();
-            const input = document.getElementById(`reply-input-${postId}`);
-            const text = input.value.trim();
-            if (!text) return;
-
-            const postIndex = forumPosts.findIndex(p => p.id === postId);
-            if (postIndex > -1) {
-                forumPosts[postIndex].replies.push({
-                    author: 'Visitante / Cliente',
-                    isAdmin: false,
-                    text
-                });
-                localStorage.setItem('lux_forum', JSON.stringify(forumPosts));
-                renderForum();
-                showToast('Respuesta enviada', 'Tu comentario se agregó al hilo.');
-            }
-        }
-
-        // ==========================================
-        // 4. COTIZADOR WHATSAPP & MODALES
-        // ==========================================
-        function populateQuoteReferences(selectedProjectName = null) {
-            const select = document.getElementById('quote-ref');
-            if (!select) return;
-
-            const optionsHtml = projects.map(p => {
-                const label = `Estilo ${p.name} (${p.category})`;
-                const isSelected = selectedProjectName && p.name.toUpperCase() === selectedProjectName.toUpperCase() ? 'selected' : '';
-                return `<option value="${escapeHTML(label)}" ${isSelected}>${escapeHTML(label)}</option>`;
-            }).join('');
-
-            select.innerHTML = optionsHtml + `<option value="Diseño Personalizado desde cero">Diseño Personalizado desde cero</option>`;
-        }
-
-        function openAddProjectModal() {
-            openModal('add-project-modal');
-        }
-
-        function openQuoteModal(preselectedProject = null) {
-            populateQuoteReferences(preselectedProject);
-            openModal('quote-modal');
-        }
-
-        function openPreviewModal(name, url) {
-            document.getElementById('preview-title').textContent = name;
-            document.getElementById('preview-url-text').textContent = url;
-            document.getElementById('preview-external-btn').href = url;
-            document.getElementById('preview-iframe').src = url;
-            openModal('preview-modal');
-        }
-
-        function openModal(id) {
-            const modal = document.getElementById(id);
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeModal(id) {
-            const modal = document.getElementById(id);
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            if (id === 'preview-modal') {
-                document.getElementById('preview-iframe').src = '';
-            }
-        }
-
-        function handleQuoteSubmit(e) {
-            e.preventDefault();
-            const brand = document.getElementById('quote-brand').value.trim();
-            const ref = document.getElementById('quote-ref').value;
-            const notes = document.getElementById('quote-notes').value.trim();
-
-            const message = `Hola LUXURY SERVICES! Quiero cotizar una página web para mi marca *"${brand}"*.\n• *Referencia:* ${ref}${notes ? `\n• *Detalles:* ${notes}` : ''}`;
-            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-            
-            closeModal('quote-modal');
-            showToast('Redirigiendo a WhatsApp', 'Abriendo chat con LUXURY SERVICES (+54 9 3644 506905)...');
-            
-            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-        }
-
-        // ==========================================
-        // 5. UTILIDADES (CLIPBOARD, TOAST, SEGURIDAD)
-        // ==========================================
-        function copyToClipboard(text) {
-            const textarea = document.createElement('textarea');
-            textarea.value = text;
-            textarea.style.position = 'fixed';
-            textarea.style.opacity = '0';
-            document.body.appendChild(textarea);
-            textarea.select();
-            try {
-                document.execCommand('copy');
-            } catch (err) {
-                console.error('Error al copiar:', err);
-            }
-            document.body.removeChild(textarea);
-        }
-
-        let toastTimeout;
-        function showToast(title, msg) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-title').textContent = title;
-            document.getElementById('toast-msg').textContent = msg;
-
-            toast.classList.remove('translate-y-24', 'opacity-0');
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                toast.classList.add('translate-y-24', 'opacity-0');
-            }, 3500);
-        }
-
-        function escapeHTML(str) {
-            const div = document.createElement('div');
-            div.textContent = str;
-            return div.innerHTML;
-        }
-
-        // Cerrar modales al hacer clic fuera del contenido
-        window.addEventListener('click', (e) => {
-            ['add-project-modal', 'quote-modal', 'preview-modal'].forEach(id => {
-                const modal = document.getElementById(id);
-                if (e.target === modal) closeModal(id);
-            });
-        });
-
-        // Inicialización al cargar
-        window.addEventListener('DOMContentLoaded', () => {
-            renderProjects();
-            renderForum();
-            lucide.createIcons();
-        });
-    </script>
-</body>
-</html>
+            document.
