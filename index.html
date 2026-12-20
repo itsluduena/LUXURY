@@ -46,14 +46,12 @@
             overflow-x: hidden;
         }
 
-        /* Fondo sutil con brillo radial dorado */
         .luxury-bg {
             background-image: 
                 radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
                 radial-gradient(circle at 85% 30%, rgba(212, 175, 55, 0.05) 0%, transparent 45%);
         }
 
-        /* Efecto Glassmorphism */
         .glass-panel {
             background: rgba(22, 22, 28, 0.72);
             backdrop-filter: blur(14px);
@@ -82,7 +80,6 @@
             box-shadow: 0 8px 25px -5px rgba(212, 175, 55, 0.4);
         }
 
-        /* Scrollbar elegante */
         ::-webkit-scrollbar {
             width: 8px;
         }
@@ -100,7 +97,7 @@
 </head>
 <body class="luxury-bg min-h-screen flex flex-col selection:bg-gold-500 selection:text-obsidian">
 
-    <!-- Notificación Toast Flotante -->
+    <!-- Toast -->
     <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
         <div class="glass-panel border-gold-500/40 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3">
             <div class="w-8 h-8 rounded-full bg-gold-500/20 flex items-center justify-center text-gold-400">
@@ -113,10 +110,9 @@
         </div>
     </div>
 
-    <!-- Barra de Navegación Superior -->
+    <!-- Header -->
     <header class="sticky top-0 z-40 glass-panel border-b border-white/5">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-            <!-- Logo + Marca -->
             <a href="#" class="flex items-center gap-3.5 group">
                 <div class="relative w-11 h-11 rounded-xl overflow-hidden bg-zinc-900 border border-gold-500/40 flex items-center justify-center shadow-lg shadow-gold-500/10 shrink-0">
                     <img 
@@ -139,14 +135,12 @@
                 </div>
             </a>
 
-            <!-- Navegación Desktop -->
             <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-300">
                 <a href="#portafolio" class="hover:text-gold-400 transition-colors">Portafolio Web</a>
                 <a href="#foro" class="hover:text-gold-400 transition-colors">Foro & Consultas</a>
                 <a href="#servicios" class="hover:text-gold-400 transition-colors">Servicios</a>
             </nav>
 
-            <!-- Botones de Acción -->
             <div class="flex items-center gap-2.5 sm:gap-3">
                 <a href="https://www.instagram.com/luxservice.sp/" target="_blank" rel="noopener noreferrer" 
                    class="p-2.5 sm:px-3.5 sm:py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 hover:text-gold-400 transition-all flex items-center gap-2 text-sm font-medium"
@@ -164,16 +158,14 @@
         </div>
     </header>
 
-    <!-- Sección Hero / Presentación -->
+    <!-- Hero -->
     <section class="relative pt-14 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         <div class="text-center max-w-3xl mx-auto">
-            <!-- Badge Superior -->
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/25 text-gold-300 text-xs font-medium mb-6">
                 <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
                 <span>Estudio Digital & Directorio Oficial de Proyectos</span>
             </div>
 
-            <!-- Logo Central Destacado -->
             <div class="mx-auto w-24 h-24 sm:w-28 sm:h-28 rounded-2xl p-1 bg-gradient-to-b from-gold-400/50 to-transparent mb-6 shadow-2xl shadow-gold-500/15">
                 <div class="w-full h-full rounded-xl bg-charcoal overflow-hidden flex items-center justify-center">
                     <img 
@@ -196,7 +188,6 @@
                 Bienvenido al hub oficial de <strong class="text-zinc-200">LUXURY SERVICES</strong>. Explora nuestras páginas web activas, prueba su diseño en vivo y participa en nuestro foro de clientes para iniciar tu próximo proyecto digital.
             </p>
 
-            <!-- Botones Principales Hero -->
             <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
                 <a href="#portafolio" class="w-full sm:w-auto gold-btn px-7 py-3.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2">
                     <i data-lucide="globe" class="w-4 h-4"></i>
@@ -213,7 +204,6 @@
                 </a>
             </div>
 
-            <!-- Métricas Rápidas -->
             <div class="grid grid-cols-3 gap-4 max-w-xl mx-auto mt-14 pt-8 border-t border-white/10">
                 <div>
                     <p id="stat-projects" class="text-2xl sm:text-3xl font-bold text-white">5+</p>
@@ -233,7 +223,6 @@
 
     <!-- SECCIÓN 1: DIRECTORIO / PORTAFOLIO DE PÁGINAS WEB -->
     <section id="portafolio" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
-        <!-- Cabecera de Sección + Control de Exportación -->
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
                 <span class="text-gold-400 text-xs font-semibold uppercase tracking-widest block mb-2">Proyectos Reales & En Vivo</span>
@@ -272,16 +261,49 @@
             </button>
         </div>
 
-        <!-- Grid de Tarjetas de Proyectos -->
+        <!-- Grid de Tarjetas de Proyectos (con fallback HTML directo por si JS tarda) -->
         <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <!-- Renderizado dinámicamente con JS -->
+            <article class="glass-panel rounded-2xl overflow-hidden flex flex-col justify-between p-5">
+                <div>
+                    <h3 class="font-display text-2xl font-bold text-white">FIORENZO</h3>
+                    <p class="text-xs text-zinc-400 font-mono mt-1">itsluduena.github.io/FIORENZO</p>
+                </div>
+                <a href="https://itsluduena.github.io/FIORENZO/" target="_blank" rel="noopener noreferrer" class="mt-4 gold-btn py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold text-center">Visitar Sitio Web</a>
+            </article>
+            <article class="glass-panel rounded-2xl overflow-hidden flex flex-col justify-between p-5">
+                <div>
+                    <h3 class="font-display text-2xl font-bold text-white">KBRDROPS</h3>
+                    <p class="text-xs text-zinc-400 font-mono mt-1">itsluduena.github.io/KBRDROPS</p>
+                </div>
+                <a href="https://itsluduena.github.io/KBRDROPS/" target="_blank" rel="noopener noreferrer" class="mt-4 gold-btn py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold text-center">Visitar Sitio Web</a>
+            </article>
+            <article class="glass-panel rounded-2xl overflow-hidden flex flex-col justify-between p-5">
+                <div>
+                    <h3 class="font-display text-2xl font-bold text-white">PAMPERSKING</h3>
+                    <p class="text-xs text-zinc-400 font-mono mt-1">itsluduena.github.io/PAMPERSKING</p>
+                </div>
+                <a href="https://itsluduena.github.io/PAMPERSKING" target="_blank" rel="noopener noreferrer" class="mt-4 gold-btn py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold text-center">Visitar Sitio Web</a>
+            </article>
+            <article class="glass-panel rounded-2xl overflow-hidden flex flex-col justify-between p-5">
+                <div>
+                    <h3 class="font-display text-2xl font-bold text-white">OFICINA ROYAL PRESTIGE</h3>
+                    <p class="text-xs text-zinc-400 font-mono mt-1">itsluduena.github.io/OFICINA-ROYAL-PRESTIGE</p>
+                </div>
+                <a href="https://itsluduena.github.io/OFICINA-ROYAL-PRESTIGE/" target="_blank" rel="noopener noreferrer" class="mt-4 gold-btn py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold text-center">Visitar Sitio Web</a>
+            </article>
+            <article class="glass-panel rounded-2xl overflow-hidden flex flex-col justify-between p-5">
+                <div>
+                    <h3 class="font-display text-2xl font-bold text-white">TEINVITO</h3>
+                    <p class="text-xs text-zinc-400 font-mono mt-1">itsluduena.github.io/TEINVITO</p>
+                </div>
+                <a href="https://itsluduena.github.io/TEINVITO/" target="_blank" rel="noopener noreferrer" class="mt-4 gold-btn py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold text-center">Visitar Sitio Web</a>
+            </article>
         </div>
     </section>
 
     <!-- SECCIÓN 2: FORO & COMUNIDAD DE CLIENTES -->
     <section id="foro" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         <div class="glass-panel rounded-3xl p-6 sm:p-10 border border-white/10">
-            <!-- Header del Foro -->
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-white/10">
                 <div>
                     <div class="inline-flex items-center gap-2 text-gold-400 text-xs font-semibold uppercase tracking-wider mb-2">
@@ -300,7 +322,6 @@
                 </button>
             </div>
 
-            <!-- Formulario Desplegable para Nuevo Tema en el Foro -->
             <div id="new-post-container" class="hidden mt-6 bg-obsidian/90 border border-gold-500/30 rounded-2xl p-5 sm:p-6 transition-all">
                 <h3 class="text-base font-semibold text-white mb-4 flex items-center gap-2">
                     <i data-lucide="message-circle-plus" class="w-4 h-4 text-gold-400"></i>
@@ -343,7 +364,6 @@
                 </form>
             </div>
 
-            <!-- Filtros del Foro -->
             <div class="flex flex-wrap items-center justify-between gap-4 my-6">
                 <div class="flex items-center gap-2 overflow-x-auto pb-1">
                     <button onclick="filterForum('Todos')" data-forum-filter="Todos" class="forum-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white/15 text-white cursor-pointer">
@@ -362,14 +382,11 @@
                 <span id="forum-count" class="text-xs text-zinc-500">Mostrando 3 conversaciones</span>
             </div>
 
-            <!-- Lista de Hilos / Publicaciones del Foro -->
-            <div id="forum-threads" class="space-y-4">
-                <!-- Renderizado dinámicamente -->
-            </div>
+            <div id="forum-threads" class="space-y-4"></div>
         </div>
     </section>
 
-    <!-- SECCIÓN 3: POR QUÉ ELEGIR LUXURY SERVICES -->
+    <!-- SECCIÓN 3: SERVICIOS -->
     <section id="servicios" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         <div class="text-center max-w-2xl mx-auto mb-12">
             <span class="text-gold-400 text-xs font-semibold uppercase tracking-widest">Calidad Garantizada</span>
@@ -379,4 +396,593 @@
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div class="glass-panel p-6 rounded-2xl">
-                <div class="w-11 h-11 rounded-xl bg-gold-500/15 border border-gold
+                <div class="w-11 h-11 rounded-xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center text-gold-400 mb-4">
+                    <i data-lucide="smartphone" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-white mb-2">100% Adaptable a Celulares</h3>
+                <p class="text-sm text-zinc-400 leading-relaxed">
+                    Más del 85% de tus clientes entran desde Instagram o WhatsApp en su teléfono. Tu web se verá impecable en cualquier pantalla.
+                </p>
+            </div>
+
+            <div class="glass-panel p-6 rounded-2xl">
+                <div class="w-11 h-11 rounded-xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center text-gold-400 mb-4">
+                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-white mb-2">Catálogos & Ventas Directas</h3>
+                <p class="text-sm text-zinc-400 leading-relaxed">
+                    Muestra tus productos con precios, talles, carrito de pedidos y redirección directa a tu WhatsApp o Instagram para cerrar ventas sin comisiones.
+                </p>
+            </div>
+
+            <div class="glass-panel p-6 rounded-2xl">
+                <div class="w-11 h-11 rounded-xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center text-gold-400 mb-4">
+                    <i data-lucide="zap" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-white mb-2">Carga Ultra Rápida & Hosting</h3>
+                <p class="text-sm text-zinc-400 leading-relaxed">
+                    Optimizamos cada imagen y línea de código para que tu link abra al instante cuando lo compartas en tus historias o biografía.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-auto border-t border-white/10 bg-charcoal/60 py-10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <img src="http://imgfz.com/i/T3CY2Oq.png" alt="Logo" class="w-8 h-8 rounded-lg object-cover border border-gold-500/30" onerror="this.style.display='none'">
+                <div>
+                    <p class="font-display font-bold text-sm text-white tracking-wider">LUXURY SERVICES</p>
+                    <p class="text-xs text-zinc-500">Diseño & Desarrollo Web Profesional</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <a href="https://wa.me/5493644506905" target="_blank" rel="noopener noreferrer" 
+                   class="text-xs text-emerald-400 hover:text-emerald-300 flex items-center gap-1.5 transition-colors font-medium">
+                    <i data-lucide="phone" class="w-4 h-4"></i>
+                    <span>WhatsApp: +54 9 3644 506905</span>
+                </a>
+                <span class="text-zinc-700 hidden sm:inline">|</span>
+                <a href="https://www.instagram.com/luxservice.sp/" target="_blank" rel="noopener noreferrer" 
+                   class="text-xs text-zinc-400 hover:text-gold-400 flex items-center gap-1.5 transition-colors">
+                    <i data-lucide="instagram" class="w-4 h-4"></i>
+                    <span>instagram.com/luxservice.sp</span>
+                </a>
+                <span class="text-zinc-700 hidden sm:inline">|</span>
+                <button onclick="openQuoteModal()" class="text-xs text-gold-400 hover:underline cursor-pointer font-semibold">
+                    Cotizar mi web
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Cotizar -->
+    <div id="quote-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="glass-panel w-full max-w-lg rounded-2xl p-6 border border-gold-500/30 shadow-2xl relative">
+            <button onclick="closeModal('quote-modal')" class="absolute top-4 right-4 p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10 cursor-pointer">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="flex items-center gap-3 mb-5">
+                <div class="w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center text-emerald-400 border border-emerald-500/30">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold text-white">Cotizar tu Página Web por WhatsApp</h3>
+                    <p class="text-xs text-zinc-400">Completa los datos y te enviaremos directo a nuestro chat oficial.</p>
+                </div>
+            </div>
+
+            <form onsubmit="handleQuoteSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-zinc-300 mb-1">Nombre de tu Marca o Emprendimiento *</label>
+                    <input type="text" id="quote-brand" required placeholder="Ej. Mi Tienda Oficial"
+                           class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/10 text-white text-sm focus:outline-none focus:border-gold-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-zinc-300 mb-1">¿Qué estilo de web te gustó más?</label>
+                    <select id="quote-ref" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/10 text-white text-sm focus:outline-none focus:border-gold-500"></select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-zinc-300 mb-1">Detalles adicionales (opcional)</label>
+                    <textarea id="quote-notes" rows="2" placeholder="Ej. Necesito carrito de compras, sección de ofertas y enlace a WhatsApp..."
+                              class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/10 text-white text-sm focus:outline-none focus:border-gold-500"></textarea>
+                </div>
+
+                <div class="bg-emerald-500/10 border border-emerald-500/25 rounded-xl p-3 text-xs text-emerald-200 flex items-start gap-2.5">
+                    <i data-lucide="phone" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                    <span>Se abrirá el chat directo de WhatsApp <strong>(+54 9 3644 506905)</strong> con tu consulta ya redactada y lista para enviar.</span>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeModal('quote-modal')" class="px-4 py-2 rounded-xl text-xs font-medium text-zinc-400 hover:text-white cursor-pointer">
+                        Cerrar
+                    </button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-obsidian transition-all flex items-center gap-2 cursor-pointer shadow-lg shadow-emerald-500/20">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        <span>Enviar por WhatsApp</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Vista Previa -->
+    <div id="preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+        <div class="glass-panel w-full max-w-4xl rounded-2xl border border-gold-500/30 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div class="bg-charcoal px-4 py-3 border-b border-white/10 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+                    <span class="w-3 h-3 rounded-full bg-yellow-500/80"></span>
+                    <span class="w-3 h-3 rounded-full bg-green-500/80"></span>
+                    <span id="preview-title" class="ml-2 text-xs font-semibold text-white truncate max-w-[160px] sm:max-w-xs">Proyecto</span>
+                </div>
+
+                <div class="hidden sm:flex items-center gap-2 bg-obsidian px-3 py-1 rounded-lg border border-white/10 text-xs text-zinc-400 max-w-md truncate">
+                    <i data-lucide="lock" class="w-3 h-3 text-gold-400"></i>
+                    <span id="preview-url-text" class="truncate">https://...</span>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <a id="preview-external-btn" href="#" target="_blank" rel="noopener noreferrer" 
+                       class="gold-btn px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5">
+                        <span>Abrir Pestaña</span>
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    </a>
+                    <button onclick="closeModal('preview-modal')" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10 cursor-pointer">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="relative flex-1 bg-obsidian min-h-[420px] sm:min-h-[520px]">
+                <iframe id="preview-iframe" src="" class="w-full h-full min-h-[420px] sm:min-h-[520px] border-0" loading="lazy"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const WHATSAPP_NUMBER = '5493644506905';
+
+        const DEFAULT_PROJECTS = [
+            {
+                id: 'fiorenzo',
+                name: 'FIORENZO',
+                url: 'https://itsluduena.github.io/FIORENZO/',
+                category: 'E-Commerce',
+                tag: 'Catálogo & Estilo Premium',
+                description: 'Tienda online con estética sofisticada, catálogo visual de alta conversión, navegación fluida y diseño 100% optimizado para dispositivos móviles.',
+                accent: 'from-amber-500/20 to-yellow-600/5'
+            },
+            {
+                id: 'kbrdrops',
+                name: 'KBRDROPS',
+                url: 'https://itsluduena.github.io/KBRDROPS/',
+                category: 'Streetwear',
+                tag: 'Drops Exclusivos & Moda',
+                description: 'Plataforma moderna orientada a lanzamientos urbanos y streetwear, con exhibición dinámica de productos y conexión directa con compradores.',
+                accent: 'from-purple-500/20 to-indigo-600/5'
+            },
+            {
+                id: 'pampersking',
+                name: 'PAMPERSKING',
+                url: 'https://itsluduena.github.io/PAMPERSKING',
+                category: 'Catálogo',
+                tag: 'Tienda Comercial & Pedidos',
+                description: 'Sitio web comercial ágil y estructurado para compras rápidas, organización clara de stock y cierre de ventas directo con el cliente.',
+                accent: 'from-sky-500/20 to-blue-600/5'
+            },
+            {
+                id: 'oficina-royal-prestige',
+                name: 'OFICINA ROYAL PRESTIGE',
+                url: 'https://itsluduena.github.io/OFICINA-ROYAL-PRESTIGE/',
+                category: 'Landing Page',
+                tag: 'Identidad Corporativa & Gestión',
+                description: 'Sitio web con presencia institucional y estética elegante para presentar servicios, información de oficina y contacto directo.',
+                accent: 'from-gold-500/20 to-amber-700/5'
+            },
+            {
+                id: 'teinvito',
+                name: 'TEINVITO',
+                url: 'https://itsluduena.github.io/TEINVITO/',
+                category: 'Landing Page',
+                tag: 'Invitación Digital Interactiva',
+                description: 'Página web diseñada para invitaciones y eventos digitales, con presentación visual cuidada, acceso rápido desde celular y experiencia directa para invitados.',
+                accent: 'from-rose-500/20 to-gold-600/5'
+            }
+        ];
+
+        const DEFAULT_FORUM_POSTS = [
+            {
+                id: 'post-1',
+                author: 'Lucas F.',
+                topic: 'Reseña Cliente',
+                title: 'Excelente trabajo con nuestra tienda online, súper rápida',
+                content: 'Vimos los trabajos de FIORENZO y KBRDROPS y pedimos nuestra web con LUXURY SERVICES. En pocos días ya estábamos compartiendo el link en Instagram y recibiendo pedidos.',
+                date: 'Hace 2 días',
+                replies: [
+                    {
+                        author: 'LUXURY SERVICES (Admin)',
+                        isAdmin: true,
+                        text: '¡Muchas gracias Lucas! Un placer potenciar tu marca. Seguimos a disposición para cualquier actualización.'
+                    }
+                ]
+            },
+            {
+                id: 'post-2',
+                author: 'Valentina R.',
+                topic: 'Presupuesto Web',
+                title: 'Consulta por catálogo web para tienda de indumentaria',
+                content: 'Hola! Me encantó el diseño de FIORENZO. Quisiera saber cuánto demoran en armar una página similar con botón directo a WhatsApp y categorías de productos.',
+                date: 'Hace 5 días',
+                replies: [
+                    {
+                        author: 'LUXURY SERVICES (Admin)',
+                        isAdmin: true,
+                        text: '¡Hola Valentina! Entregamos catálogos completos en 3 a 5 días hábiles listos para usar. Escríbenos directo por WhatsApp al 3644-506905 o usa el botón "Cotizar Web" arriba y te pasamos los planes.'
+                    }
+                ]
+            },
+            {
+                id: 'post-3',
+                author: 'Matías S.',
+                topic: 'Duda Técnica',
+                title: '¿Se puede compartir el link en la bio de Instagram y TikTok?',
+                content: 'Quería confirmar si las páginas funcionan bien abriéndolas desde el navegador interno de Instagram sin que se trabe.',
+                date: 'Hace 1 semana',
+                replies: [
+                    {
+                        author: 'LUXURY SERVICES (Admin)',
+                        isAdmin: true,
+                        text: 'Sí, todas nuestras webs están optimizadas específicamente para abrir al instante desde el navegador integrado de Instagram, TikTok y WhatsApp.'
+                    }
+                ]
+            }
+        ];
+
+        function safeLoadForum() {
+            try {
+                const raw = localStorage.getItem('lux_forum');
+                const parsed = raw ? JSON.parse(raw) : null;
+                return Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_FORUM_POSTS];
+            } catch (_) {
+                return [...DEFAULT_FORUM_POSTS];
+            }
+        }
+
+        function refreshIcons() {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+        }
+
+        const projects = [...DEFAULT_PROJECTS];
+        let forumPosts = safeLoadForum();
+        let currentProjectFilter = 'Todos';
+        let currentForumFilter = 'Todos';
+
+        function renderProjects() {
+            const grid = document.getElementById('projects-grid');
+            const filtered = currentProjectFilter === 'Todos'
+                ? projects
+                : projects.filter(p => p.category === currentProjectFilter);
+
+            const stat = document.getElementById('stat-projects');
+            if (stat) stat.textContent = `${projects.length}+`;
+
+            if (!filtered.length) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 glass-panel rounded-2xl">
+                        <p class="text-zinc-400 text-sm">No hay proyectos en esta categoría todavía.</p>
+                        <button onclick="filterProjects('Todos')" class="mt-3 text-gold-400 text-xs font-semibold hover:underline cursor-pointer">Ver todos los sitios</button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(proj => {
+                const cleanUrl = proj.url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+                const safeName = proj.name.replace(/'/g, "\\'");
+                return `
+                <article class="glass-panel rounded-2xl overflow-hidden flex flex-col justify-between group transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-gold-500/10">
+                    <div>
+                        <div class="h-36 bg-gradient-to-br ${proj.accent} p-5 relative border-b border-white/10 flex flex-col justify-between overflow-hidden">
+                            <div class="flex items-center justify-between z-10">
+                                <span class="px-2.5 py-1 rounded-lg bg-obsidian/80 border border-white/10 text-[11px] font-semibold text-gold-300">
+                                    ${escapeHTML(proj.category)}
+                                </span>
+                                <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-medium text-emerald-300 flex items-center gap-1">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Online
+                                </span>
+                            </div>
+
+                            <div class="z-10 mt-auto">
+                                <h3 class="font-display text-2xl font-bold text-white tracking-wide group-hover:text-gold-300 transition-colors">
+                                    ${escapeHTML(proj.name)}
+                                </h3>
+                                <a href="${proj.url}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-zinc-400 hover:text-gold-300 truncate mt-0.5 font-mono block">
+                                    ${escapeHTML(cleanUrl)}
+                                </a>
+                            </div>
+
+                            <div class="absolute -right-6 -bottom-6 w-28 h-28 rounded-full bg-gold-500/10 blur-xl group-hover:bg-gold-500/20 transition-all"></div>
+                        </div>
+
+                        <div class="p-5">
+                            <div class="inline-flex items-center gap-1.5 text-xs text-gold-400 font-medium mb-2.5">
+                                <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                                <span>${escapeHTML(proj.tag)}</span>
+                            </div>
+                            <p class="text-sm text-zinc-300 leading-relaxed">
+                                ${escapeHTML(proj.description)}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 pt-0 space-y-2.5">
+                        <div class="flex items-center gap-2.5">
+                            <a href="${proj.url}" target="_blank" rel="noopener noreferrer"
+                               class="flex-1 gold-btn py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2">
+                                <span>Visitar Sitio Web</span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </a>
+                            <button onclick="openPreviewModal('${safeName}', '${proj.url}')"
+                                    class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 hover:text-gold-400 transition-colors cursor-pointer"
+                                    title="Vista previa rápida sin salir de esta página">
+                                <i data-lucide="eye" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                        <button onclick="openQuoteModal('${safeName}')"
+                                class="w-full py-2 px-3 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/25 text-emerald-300 text-xs font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
+                            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                            <span>Quiero una web como ${escapeHTML(proj.name)}</span>
+                        </button>
+                    </div>
+                </article>
+                `;
+            }).join('');
+
+            populateQuoteReferences();
+            refreshIcons();
+        }
+
+        function filterProjects(category) {
+            currentProjectFilter = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.className = btn.dataset.filter === category
+                    ? 'filter-btn active px-4 py-2 rounded-xl text-xs font-semibold bg-gold-500 text-obsidian transition-all shrink-0 cursor-pointer'
+                    : 'filter-btn px-4 py-2 rounded-xl text-xs font-medium bg-white/5 text-zinc-300 hover:bg-white/10 transition-all shrink-0 cursor-pointer';
+            });
+            renderProjects();
+        }
+
+        function exportProjectsCode() {
+            const summary = projects.map(p => `• ${p.name} (${p.category}): ${p.url}`).join('\n');
+            copyToClipboard(`PORTAFOLIO LUXURY SERVICES:\n${summary}\nWhatsApp: +54 9 3644 506905\nInstagram: https://www.instagram.com/luxservice.sp/`);
+            showToast('Lista copiada al portapapeles', 'Puedes pegarla en WhatsApp, Instagram o notas.');
+        }
+
+        function renderForum() {
+            const container = document.getElementById('forum-threads');
+            const filtered = currentForumFilter === 'Todos'
+                ? forumPosts
+                : forumPosts.filter(p => p.topic === currentForumFilter);
+
+            document.getElementById('forum-count').textContent = `Mostrando ${filtered.length} ${filtered.length === 1 ? 'consulta' : 'conversaciones'}`;
+
+            container.innerHTML = filtered.map(post => `
+                <div class="bg-obsidian/70 border border-white/10 rounded-2xl p-5 transition-all hover:border-white/20">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-gold-500/30 to-zinc-800 border border-gold-500/30 flex items-center justify-center text-xs font-bold text-gold-300">
+                                ${escapeHTML(post.author.charAt(0).toUpperCase())}
+                            </div>
+                            <div>
+                                <span class="text-sm font-semibold text-white">${escapeHTML(post.author)}</span>
+                                <span class="text-xs text-zinc-500 ml-2">${escapeHTML(post.date)}</span>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-medium text-gold-300">
+                            ${escapeHTML(post.topic)}
+                        </span>
+                    </div>
+
+                    <h4 class="text-base font-bold text-white mb-1.5">${escapeHTML(post.title)}</h4>
+                    <p class="text-sm text-zinc-300 leading-relaxed mb-4">${escapeHTML(post.content)}</p>
+
+                    ${post.replies && post.replies.length > 0 ? `
+                        <div class="space-y-2.5 pl-3 sm:pl-5 border-l-2 border-gold-500/40 mb-4">
+                            ${post.replies.map(rep => `
+                                <div class="bg-charcoal/90 rounded-xl p-3.5 border border-white/5">
+                                    <div class="flex items-center gap-2 mb-1">
+                                        <span class="text-xs font-bold ${rep.isAdmin ? 'text-gold-400' : 'text-zinc-200'}">
+                                            ${escapeHTML(rep.author)}
+                                        </span>
+                                        ${rep.isAdmin ? '<span class="px-1.5 py-0.5 rounded bg-gold-500/20 text-gold-300 text-[10px] font-semibold">Oficial</span>' : ''}
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-zinc-300">${escapeHTML(rep.text)}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : ''}
+
+                    <form onsubmit="handleReplySubmit(event, '${post.id}')" class="flex items-center gap-2 pt-2 border-t border-white/5">
+                        <input type="text" id="reply-input-${post.id}" required placeholder="Escribe una respuesta o comentario..."
+                               class="flex-1 px-3.5 py-2 rounded-xl bg-charcoal border border-white/10 text-xs text-white focus:outline-none focus:border-gold-500">
+                        <button type="submit" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-gold-500 hover:text-obsidian text-xs font-semibold text-white transition-all cursor-pointer">
+                            Responder
+                        </button>
+                    </form>
+                </div>
+            `).join('');
+
+            refreshIcons();
+        }
+
+        function filterForum(topic) {
+            currentForumFilter = topic;
+            document.querySelectorAll('.forum-filter-btn').forEach(btn => {
+                btn.className = btn.dataset.forumFilter === topic
+                    ? 'forum-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white/15 text-white cursor-pointer'
+                    : 'forum-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-zinc-400 hover:text-white cursor-pointer';
+            });
+            renderForum();
+        }
+
+        function toggleNewPostForm() {
+            const container = document.getElementById('new-post-container');
+            container.classList.toggle('hidden');
+            if (!container.classList.contains('hidden')) {
+                document.getElementById('post-author').focus();
+            }
+        }
+
+        function handleNewPost(e) {
+            e.preventDefault();
+            const author = document.getElementById('post-author').value.trim();
+            const topic = document.getElementById('post-topic').value;
+            const title = document.getElementById('post-title').value.trim();
+            const content = document.getElementById('post-content').value.trim();
+
+            forumPosts.unshift({
+                id: 'post-' + Date.now(),
+                author,
+                topic,
+                title,
+                content,
+                date: 'Recién publicado',
+                replies: []
+            });
+
+            try { localStorage.setItem('lux_forum', JSON.stringify(forumPosts)); } catch (_) {}
+            document.getElementById('forum-form').reset();
+            toggleNewPostForm();
+            renderForum();
+            showToast('Consulta publicada', 'Tu mensaje ya es visible en el foro de LUXURY SERVICES.');
+        }
+
+        function handleReplySubmit(e, postId) {
+            e.preventDefault();
+            const input = document.getElementById(`reply-input-${postId}`);
+            const text = input.value.trim();
+            if (!text) return;
+
+            const postIndex = forumPosts.findIndex(p => p.id === postId);
+            if (postIndex > -1) {
+                forumPosts[postIndex].replies.push({
+                    author: 'Visitante / Cliente',
+                    isAdmin: false,
+                    text
+                });
+                try { localStorage.setItem('lux_forum', JSON.stringify(forumPosts)); } catch (_) {}
+                renderForum();
+                showToast('Respuesta enviada', 'Tu comentario se agregó al hilo.');
+            }
+        }
+
+        function populateQuoteReferences(selectedProjectName = null) {
+            const select = document.getElementById('quote-ref');
+            if (!select) return;
+
+            const optionsHtml = projects.map(p => {
+                const label = `Estilo ${p.name} (${p.category})`;
+                const isSelected = selectedProjectName && p.name.toUpperCase() === selectedProjectName.toUpperCase() ? 'selected' : '';
+                return `<option value="${escapeHTML(label)}" ${isSelected}>${escapeHTML(label)}</option>`;
+            }).join('');
+
+            select.innerHTML = optionsHtml + `<option value="Diseño Personalizado desde cero">Diseño Personalizado desde cero</option>`;
+        }
+
+        function openQuoteModal(preselectedProject = null) {
+            populateQuoteReferences(preselectedProject);
+            openModal('quote-modal');
+        }
+
+        function openPreviewModal(name, url) {
+            document.getElementById('preview-title').textContent = name;
+            document.getElementById('preview-url-text').textContent = url;
+            document.getElementById('preview-external-btn').href = url;
+            document.getElementById('preview-iframe').src = url;
+            openModal('preview-modal');
+        }
+
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            if (id === 'preview-modal') {
+                document.getElementById('preview-iframe').src = '';
+            }
+        }
+
+        function handleQuoteSubmit(e) {
+            e.preventDefault();
+            const brand = document.getElementById('quote-brand').value.trim();
+            const ref = document.getElementById('quote-ref').value;
+            const notes = document.getElementById('quote-notes').value.trim();
+
+            const message = `Hola LUXURY SERVICES! Quiero cotizar una página web para mi marca *"${brand}"*.\n• *Referencia:* ${ref}${notes ? `\n• *Detalles:* ${notes}` : ''}`;
+            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            
+            closeModal('quote-modal');
+            showToast('Redirigiendo a WhatsApp', 'Abriendo chat con LUXURY SERVICES (+54 9 3644 506905)...');
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        function copyToClipboard(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try { document.execCommand('copy'); } catch (_) {}
+            document.body.removeChild(textarea);
+        }
+
+        let toastTimeout;
+        function showToast(title, msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3500);
+        }
+
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        window.addEventListener('click', (e) => {
+            ['quote-modal', 'preview-modal'].forEach(id => {
+                const modal = document.getElementById(id);
+                if (e.target === modal) closeModal(id);
+            });
+        });
+
+        // Ejecuta de inmediato y también en DOMContentLoaded
+        renderProjects();
+        renderForum();
+        window.addEventListener('DOMContentLoaded', () => {
+            renderProjects();
+            renderForum();
+            refreshIcons();
+        });
+    </script>
+</body>
+</html>
